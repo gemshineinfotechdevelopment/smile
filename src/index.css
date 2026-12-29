@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-950: #062815;
+  --color-forest-900: #0b3b20;
+  --color-forest-800: #0f4e2a;
+  --color-forest-700: #166538;
+  --color-forest-100: #e7f3ec;
+  --color-forest-50: #f3f9f5;
+
+  --color-gold-600: #a67c1e;
+  --color-gold-500: #c99a2e;
+  --color-gold-400: #e0b94b;
+  --color-gold-100: #fbf3dc;
+
+  --color-cream-50: #faf8f2;
+  --color-cream-100: #f3efe2;
+
+  --font-display: "Outfit", "Noto Sans Tamil", system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Tamil", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+/* Refined keyboard focus ring across interactive controls */
+:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 2px;
+}
+
+/* Smooth seamless feather mask so the hero image dissolves organically into the canvas */
+@media (min-width: 1024px) {
+  .hero-fade-mask {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.22) 18%,
+      rgba(0, 0, 0, 0.68) 38%,
+      rgba(0, 0, 0, 0.95) 56%,
+      #000 72%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.22) 18%,
+      rgba(0, 0, 0, 0.68) 38%,
+      rgba(0, 0, 0, 0.95) 56%,
+      #000 72%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

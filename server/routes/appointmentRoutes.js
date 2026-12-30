@@ -56,7 +56,7 @@ router.patch('/:id', requireAdmin, async (req, res) => {
     const appointment = await Appointment.findByIdAndUpdate(
       req.params.id,
       { status },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
 
     if (!appointment) {

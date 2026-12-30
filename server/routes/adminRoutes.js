@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import mongoose from 'mongoose';
+import { ensureDbConnected } from '../middleware/ensureDb.js';
 import { requireAdmin } from '../middleware/requireAdmin.js';
 import Appointment from '../models/Appointment.js';
 import Inquiry from '../models/Inquiry.js';
@@ -7,29 +7,17 @@ import Therapy from '../models/Therapy.js';
 
 const router = Router();
 
-router.post('/verify', requireAdmin, (_req, res) => {
+router.use(ensureDbConnected);
+
+router.post('/verify', requireAdmin, (req, res) => {
   res.json({
     ok: true,
-    dbConnected: mongoose.connection.readyState === 1,
+    dbConnected: true,
+    admin: req.admin,
   });
 });
 
 router.get('/overview', requireAdmin, async (_req, res) => {
-  const dbConnected = mongoose.connection.readyState === 1;
-  if (!dbConnected) {
-    return res.json({
-      dbConnected: false,
-      stats: {
-        totalAppointments: 0,
-        pendingAppointments: 0,
-        totalInquiries: 0,
-        totalTherapies: 7,
-      },
-      appointments: [],
-      inquiries: [],
-    });
-  }
-
   try {
     const [
       totalAppointments,

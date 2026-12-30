@@ -1,22 +1,19 @@
 import mongoose from 'mongoose';
 
 /**
- * Connect to MongoDB Atlas using MONGODB_URI from server/.env.
- * Skips connecting if the URI is unset or still uses the example placeholders.
+ * Connect strictly to MongoDB using MONGODB_URI from server/.env.
  */
 export async function connectDB() {
   const uri = process.env.MONGODB_URI;
 
-  if (!uri || uri.includes('<username>') || uri.includes('<cluster>')) {
-    console.warn(
-      'MongoDB Atlas URI is not configured in server/.env. Skipping database connection.'
-    );
-    return false;
+  if (!uri) {
+    console.error('Missing MONGODB_URI in server/.env. Cannot start server without database.');
+    process.exit(1);
   }
 
   try {
     const conn = await mongoose.connect(uri);
-    console.log(`MongoDB Atlas connected: ${conn.connection.host}`);
+    console.log(`MongoDB Atlas connected: ${conn.connection.host} (db: ${conn.connection.name})`);
     return true;
   } catch (error) {
     console.error('MongoDB Atlas connection error:', error.message);

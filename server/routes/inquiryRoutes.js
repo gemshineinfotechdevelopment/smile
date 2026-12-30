@@ -47,7 +47,7 @@ router.patch('/:id', requireAdmin, async (req, res) => {
     const inquiry = await Inquiry.findByIdAndUpdate(
       req.params.id,
       { status },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
     if (!inquiry) {
       return res.status(404).json({ message: 'Inquiry not found.' });

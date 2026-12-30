@@ -1,11 +1,11 @@
 import { Router } from 'express';
-import mongoose from 'mongoose';
-import { DEFAULT_THERAPIES } from '../data/defaultTherapies.js';
 import { ensureDbConnected } from '../middleware/ensureDb.js';
 import { requireAdmin } from '../middleware/requireAdmin.js';
 import Therapy from '../models/Therapy.js';
 
 const router = Router();
+
+router.use(ensureDbConnected);
 
 function toSlug(text) {
   return String(text || '')
@@ -16,22 +16,15 @@ function toSlug(text) {
 }
 
 router.get('/', async (_req, res) => {
-  if (mongoose.connection.readyState !== 1) {
-    return res.json({ therapies: DEFAULT_THERAPIES, source: 'defaults' });
-  }
-
   try {
-    let therapies = await Therapy.find().sort({ createdAt: 1 });
-    if (therapies.length === 0) {
-      therapies = await Therapy.insertMany(DEFAULT_THERAPIES);
-    }
+    const therapies = await Therapy.find().sort({ createdAt: 1 });
     return res.json({ therapies, source: 'database' });
   } catch (error) {
     return res.status(500).json({ message: error.message || 'Failed to fetch therapies.' });
   }
 });
 
-router.post('/', requireAdmin, ensureDbConnected, async (req, res) => {
+router.post('/', requireAdmin, async (req, res) => {
   try {
     const body = req.body;
     if (!body?.name?.en || !body?.shortDesc?.en) {
@@ -46,7 +39,7 @@ router.post('/', requireAdmin, ensureDbConnected, async (req, res) => {
 
     const therapy = await Therapy.create({
       slug,
-      imageKey: body.imageKey || 'chiropractic',
+      imageKey: body.imageKey || '',
       imageUrl: body.imageUrl || '',
       name: {
         en: body.name.en,
@@ -77,12 +70,12 @@ router.post('/', requireAdmin, ensureDbConnected, async (req, res) => {
   }
 });
 
-router.patch('/:slug', requireAdmin, ensureDbConnected, async (req, res) => {
+router.patch('/:slug', requireAdmin, async (req, res) => {
   try {
     const therapy = await Therapy.findOneAndUpdate(
       { slug: req.params.slug },
       { $set: req.body },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
     if (!therapy) {
       return res.status(404).json({ message: 'Therapy not found.' });
@@ -93,7 +86,7 @@ router.patch('/:slug', requireAdmin, ensureDbConnected, async (req, res) => {
   }
 });
 
-router.delete('/:slug', requireAdmin, ensureDbConnected, async (req, res) => {
+router.delete('/:slug', requireAdmin, async (req, res) => {
   try {
     const deleted = await Therapy.findOneAndDelete({ slug: req.params.slug });
     if (!deleted) {

@@ -18,7 +18,7 @@ const therapySchema = new mongoose.Schema(
     },
     imageKey: {
       type: String,
-      default: 'chiropractic',
+      default: '',
       trim: true,
     },
     imageUrl: {

@@ -10,8 +10,13 @@ import settingRoutes from './routes/settingRoutes.js';
 import therapyRoutes from './routes/therapyRoutes.js';
 
 const app = express();
-const PORT = process.env.PORT || 5000;
-const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5173';
+const PORT = process.env.PORT;
+const CLIENT_URL = process.env.CLIENT_URL;
+
+if (!PORT || !CLIENT_URL) {
+  console.error('Missing PORT or CLIENT_URL in server/.env.');
+  process.exit(1);
+}
 
 app.use(
   cors({

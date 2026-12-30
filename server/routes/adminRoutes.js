@@ -1,7 +1,6 @@
 import { Router } from 'express';
 import { ensureDbConnected } from '../middleware/ensureDb.js';
 import { requireAdmin } from '../middleware/requireAdmin.js';
-import Appointment from '../models/Appointment.js';
 import Inquiry from '../models/Inquiry.js';
 import Therapy from '../models/Therapy.js';
 
@@ -19,31 +18,20 @@ router.post('/verify', requireAdmin, (req, res) => {
 
 router.get('/overview', requireAdmin, async (_req, res) => {
   try {
-    const [
-      totalAppointments,
-      pendingAppointments,
-      totalInquiries,
-      totalTherapies,
-      appointments,
-      inquiries,
-    ] = await Promise.all([
-      Appointment.countDocuments(),
-      Appointment.countDocuments({ status: 'pending' }),
+    const [totalInquiries, newInquiries, totalTherapies, inquiries] = await Promise.all([
       Inquiry.countDocuments(),
+      Inquiry.countDocuments({ status: 'new' }),
       Therapy.countDocuments(),
-      Appointment.find().sort({ createdAt: -1 }).limit(25),
       Inquiry.find().sort({ createdAt: -1 }).limit(25),
     ]);
 
     return res.json({
       dbConnected: true,
       stats: {
-        totalAppointments,
-        pendingAppointments,
         totalInquiries,
+        newInquiries,
         totalTherapies,
       },
-      appointments,
       inquiries,
     });
   } catch (error) {

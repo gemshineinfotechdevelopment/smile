@@ -184,7 +184,7 @@ export default function AdminTherapiesPage() {
           </h1>
           <p className="mt-1 text-sm text-forest-900/70">
             Add new therapies or edit existing modalities — changes immediately appear on the
-            public Therapies page and Appointment booking dropdown.
+            public Therapies page.
           </p>
         </div>
 

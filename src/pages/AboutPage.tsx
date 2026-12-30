@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Award, CalendarCheck, CheckCircle2, Heart, Leaf, MapPin, ShieldCheck } from 'lucide-react';
+import { Award, CheckCircle2, Heart, Leaf, MapPin, ShieldCheck } from 'lucide-react';
 import { motion } from 'motion/react';
 import sanctuaryImg from '../assets/hero-wellness.jpg';
 import {
@@ -19,13 +19,13 @@ export default function AboutPage() {
   const { clinicInfo } = useSiteData();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
       {/* Intro Hero */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: EASE_CALM }}
-        className="grid items-center gap-10 rounded-3xl border border-forest-900/10 bg-white p-6 shadow-sm sm:p-8 lg:grid-cols-12 lg:p-12"
+        className="grid items-center gap-8 rounded-3xl border border-forest-900/10 bg-white p-5 shadow-sm sm:gap-10 sm:p-8 lg:grid-cols-12 lg:p-12"
       >
         <div className="lg:col-span-7">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest text-gold-600 uppercase">
@@ -48,25 +48,24 @@ export default function AboutPage() {
               : 'சிவகாசியில் முதல்முறையாக கைரோபிராக்டிக் தெரபியுடன், பாரம்பரிய ராஜ வர்ம சிகிச்சை, அக்குபஞ்சர், ஸ்கால்ப் அக்குபஞ்சர், பாத அழுத்த சிகிச்சை, கப்பிங் மற்றும் சுஜோக் சிக்ஸ் கி ஆகியவற்றை ஒரே இடத்தில் வழங்குகிறோம்.'}
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <motion.div
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.97 }}
               transition={{ duration: DURATION.micro, ease: EASE_SNAPPY }}
             >
               <Link
-                to="/book"
-                className="inline-flex items-center gap-2 rounded-full bg-forest-900 px-6 py-3 text-sm font-semibold text-gold-400 transition-colors hover:bg-forest-800"
+                to="/therapies"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest-900 px-6 py-3 text-sm font-semibold text-gold-400 transition-colors hover:bg-forest-800 sm:w-auto"
               >
-                <CalendarCheck className="h-4 w-4" />
-                <span>{lang === 'en' ? 'Book a Consultation' : 'ஆலோசனைக்கு முன்பதிவு'}</span>
+                <span>{lang === 'en' ? 'Explore Our Therapies' : 'சிகிச்சை முறைகள்'}</span>
               </Link>
             </motion.div>
             <Link
-              to="/therapies"
-              className="inline-flex items-center gap-2 rounded-full border border-forest-900/20 px-6 py-3 text-sm font-semibold text-forest-900 transition-colors hover:bg-forest-50"
+              to="/contact"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-forest-900/20 px-6 py-3 text-sm font-semibold text-forest-900 transition-colors hover:bg-forest-50 sm:w-auto"
             >
-              <span>{lang === 'en' ? 'Explore Our Therapies' : 'சிகிச்சை முறைகள்'}</span>
+              <span>{lang === 'en' ? 'Contact Us' : 'தொடர்பு கொள்ள'}</span>
             </Link>
           </div>
         </div>

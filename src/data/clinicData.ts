@@ -24,7 +24,7 @@ export const CLINIC_INFO = {
   phoneDisplay: '90879 08081',
   phoneHref: 'tel:+919087908081',
   whatsappHref:
-    'https://wa.me/919087908081?text=Hello%20Smile%20Wellness%20Center%2C%20I%20would%20like%20to%20book%20an%20appointment.',
+    'https://wa.me/919087908081?text=Hello%20Smile%20Wellness%20Center%2C%20I%20would%20like%20to%20know%20more%20about%20your%20therapies%20and%20facilities.',
   hours: {
     en: 'Monday – Saturday: 9:30 AM – 8:00 PM | Sunday: By Prior Appointment',
     ta: 'திங்கள் – சனி: காலை 9:30 – இரவு 8:00 | ஞாயிறு: முன்பதிவு மூலம்',

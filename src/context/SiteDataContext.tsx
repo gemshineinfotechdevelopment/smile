@@ -413,7 +413,7 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
     return {
       ...settings,
       phoneHref: `tel:+91${cleanPhone}`,
-      whatsappHref: `https://wa.me/${cleanWhatsapp}?text=Hello%20Smile%20Wellness%20Center%2C%20I%20would%20like%20to%20book%20an%20appointment.`,
+      whatsappHref: `https://wa.me/${cleanWhatsapp}?text=Hello%20Smile%20Wellness%20Center%2C%20I%20would%20like%20to%20know%20more%20about%20your%20therapies%20and%20facilities.`,
     };
   }, [settings]);
 

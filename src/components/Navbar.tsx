@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { CalendarCheck, Languages, MapPin, Menu, Phone, X } from 'lucide-react';
+import { Languages, MapPin, Menu, Phone, X } from 'lucide-react';
 import {
   AnimatePresence,
   motion,
@@ -69,18 +69,18 @@ export default function Navbar() {
       </div>
 
       {/* Main Nav */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-        <Link to="/" className="group flex items-center gap-3 rounded-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2.5 sm:gap-3 sm:px-6 sm:py-3 lg:px-8">
+        <Link to="/" className="group flex min-w-0 items-center gap-2.5 rounded-xl sm:gap-3">
           <img
             src={logoImg}
             alt="Smile Wellness Center"
-            className="h-12 w-12 rounded-full border-2 border-gold-500/60 object-cover shadow-sm transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+            className="h-10 w-10 shrink-0 rounded-full border-2 border-gold-500/60 object-cover shadow-sm transition-transform duration-300 ease-out group-hover:scale-[1.03] sm:h-12 sm:w-12"
           />
-          <div>
-            <span className="block font-display text-lg font-bold leading-tight text-forest-900 sm:text-xl">
+          <div className="min-w-0">
+            <span className="block truncate font-display text-base font-bold leading-tight text-forest-900 sm:text-xl">
               {t(clinicInfo.name)}
             </span>
-            <span className="block text-[11px] font-medium tracking-wider text-gold-600 uppercase">
+            <span className="block truncate text-[10px] font-medium tracking-wider text-gold-600 uppercase sm:text-[11px]">
               {t(clinicInfo.motto)}
             </span>
           </div>
@@ -141,21 +141,6 @@ export default function Navbar() {
             </span>
           </motion.button>
 
-          <motion.div
-            whileHover={{ y: -1 }}
-            whileTap={{ scale: 0.97 }}
-            transition={{ duration: DURATION.micro, ease: EASE_SNAPPY }}
-            className="hidden sm:block"
-          >
-            <Link
-              to="/book"
-              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-forest-800 to-forest-900 px-4 py-2 text-sm font-semibold text-cream-50 shadow-sm transition-shadow duration-200 hover:shadow-md"
-            >
-              <CalendarCheck className="h-4 w-4 text-gold-400" />
-              <span>{lang === 'en' ? 'Book Now' : 'முன்பதிவு'}</span>
-            </Link>
-          </motion.div>
-
           <motion.button
             type="button"
             whileTap={{ scale: 0.94 }}
@@ -204,14 +189,6 @@ export default function Navbar() {
                   {t(item.label)}
                 </NavLink>
               ))}
-              <Link
-                to="/book"
-                onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-forest-900 px-4 py-2.5 text-sm font-semibold text-gold-400 transition-transform active:scale-[0.99]"
-              >
-                <CalendarCheck className="h-4 w-4" />
-                <span>{lang === 'en' ? 'Book Appointment' : 'இன்றே பதிவு செய்யுங்கள்'}</span>
-              </Link>
             </nav>
           </motion.div>
         )}

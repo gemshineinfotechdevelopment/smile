@@ -1,28 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  CalendarCheck,
-  Clock,
-  MessageSquare,
-  RefreshCw,
-  Sparkles,
-  Trash2,
-} from 'lucide-react';
+import { MessageSquare, RefreshCw, Sparkles } from 'lucide-react';
 import { useSiteData } from '../../context/SiteDataContext';
 import { useAdmin } from '../AdminContext';
-
-interface AppointmentRecord {
-  _id: string;
-  name: string;
-  phone: string;
-  therapy: string;
-  condition?: string;
-  preferredDate: string;
-  preferredTime: string;
-  notes?: string;
-  status: 'pending' | 'confirmed' | 'completed' | 'cancelled';
-  createdAt?: string;
-}
 
 interface InquiryRecord {
   _id: string;
@@ -34,22 +14,13 @@ interface InquiryRecord {
   createdAt?: string;
 }
 
-const STATUS_BADGE: Record<AppointmentRecord['status'], string> = {
-  pending: 'bg-amber-100 text-amber-800',
-  confirmed: 'bg-emerald-100 text-emerald-800',
-  completed: 'bg-forest-100 text-forest-800',
-  cancelled: 'bg-red-100 text-red-800',
-};
-
 export default function DashboardPage() {
   const { authHeaders } = useAdmin();
   const { therapies } = useSiteData();
 
   const [loading, setLoading] = useState(true);
   const [dbConnected, setDbConnected] = useState(false);
-  const [appointments, setAppointments] = useState<AppointmentRecord[]>([]);
   const [inquiries, setInquiries] = useState<InquiryRecord[]>([]);
-  const [statusFilter, setStatusFilter] = useState<string>('all');
 
   const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
@@ -61,7 +32,6 @@ export default function DashboardPage() {
       if (res.ok) {
         const data = await res.json();
         setDbConnected(Boolean(data.dbConnected));
-        setAppointments(Array.isArray(data.appointments) ? data.appointments : []);
         setInquiries(Array.isArray(data.inquiries) ? data.inquiries : []);
       }
     } catch {
@@ -81,7 +51,6 @@ export default function DashboardPage() {
         if (!cancelled && res.ok) {
           const data = await res.json();
           setDbConnected(Boolean(data.dbConnected));
-          setAppointments(Array.isArray(data.appointments) ? data.appointments : []);
           setInquiries(Array.isArray(data.inquiries) ? data.inquiries : []);
         }
       } catch {
@@ -99,43 +68,6 @@ export default function DashboardPage() {
   const loadOverview = () => {
     setLoading(true);
     void fetchOverviewData();
-  };
-
-  const handleStatusChange = async (
-    id: string,
-    status: AppointmentRecord['status']
-  ) => {
-    try {
-      const res = await fetch(`${apiUrl}/appointments/${id}`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          ...authHeaders,
-        },
-        body: JSON.stringify({ status }),
-      });
-      if (res.ok) {
-        setAppointments((prev) =>
-          prev.map((a) => (a._id === id ? { ...a, status } : a))
-        );
-      }
-    } catch {
-      // ignore transient network error
-    }
-  };
-
-  const handleDeleteAppointment = async (id: string) => {
-    try {
-      const res = await fetch(`${apiUrl}/appointments/${id}`, {
-        method: 'DELETE',
-        headers: authHeaders,
-      });
-      if (res.ok) {
-        setAppointments((prev) => prev.filter((a) => a._id !== id));
-      }
-    } catch {
-      // ignore transient network error
-    }
   };
 
   const handleToggleInquiry = async (inq: InquiryRecord) => {
@@ -159,12 +91,7 @@ export default function DashboardPage() {
     }
   };
 
-  const filteredAppointments =
-    statusFilter === 'all'
-      ? appointments
-      : appointments.filter((a) => a.status === statusFilter);
-
-  const pendingCount = appointments.filter((a) => a.status === 'pending').length;
+  const newInquiriesCount = inquiries.filter((i) => i.status === 'new').length;
 
   return (
     <div className="mx-auto max-w-7xl space-y-8">
@@ -175,7 +102,7 @@ export default function DashboardPage() {
             Clinic Dashboard
           </h1>
           <p className="mt-1 text-sm text-forest-900/70">
-            Monitor incoming patient appointments, inquiries, and active therapies.
+            Manage active therapies and review incoming inquiries.
           </p>
         </div>
 
@@ -199,27 +126,22 @@ export default function DashboardPage() {
       </div>
 
       {/* KPI Cards */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-3">
         {[
-          {
-            label: 'Total Appointments',
-            value: appointments.length,
-            icon: CalendarCheck,
-          },
-          {
-            label: 'Pending Requests',
-            value: pendingCount,
-            icon: Clock,
-          },
-          {
-            label: 'Patient Inquiries',
-            value: inquiries.length,
-            icon: MessageSquare,
-          },
           {
             label: 'Active Therapies',
             value: therapies.length,
             icon: Sparkles,
+          },
+          {
+            label: 'Total Inquiries',
+            value: inquiries.length,
+            icon: MessageSquare,
+          },
+          {
+            label: 'New Inquiries',
+            value: newInquiriesCount,
+            icon: MessageSquare,
           },
         ].map((stat) => (
           <div
@@ -244,104 +166,10 @@ export default function DashboardPage() {
           <strong>MongoDB Atlas is not connected yet.</strong> Add your Atlas connection string
           to <code className="rounded bg-amber-100 px-1.5 py-0.5">server/.env</code> (
           <code className="rounded bg-amber-100 px-1.5 py-0.5">MONGODB_URI</code>) and restart{' '}
-          <code className="rounded bg-amber-100 px-1.5 py-0.5">npm run server:dev</code> to store
-          and view live appointments and inquiries.
+          <code className="rounded bg-amber-100 px-1.5 py-0.5">npm run server:dev</code> to view
+          live inquiries and therapies.
         </div>
       )}
-
-      {/* Appointments Table */}
-      <section className="rounded-2xl border border-forest-900/10 bg-white shadow-2xs">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-forest-900/10 px-6 py-4">
-          <h2 className="font-display text-lg font-bold text-forest-950">
-            Recent Appointments
-          </h2>
-          <div className="flex flex-wrap gap-1.5">
-            {['all', 'pending', 'confirmed', 'completed', 'cancelled'].map((st) => (
-              <button
-                key={st}
-                type="button"
-                onClick={() => setStatusFilter(st)}
-                className={`cursor-pointer rounded-full px-3 py-1 text-xs font-semibold capitalize transition-colors ${
-                  statusFilter === st
-                    ? 'bg-forest-900 text-gold-400'
-                    : 'bg-cream-50 text-forest-900/75 hover:bg-forest-50'
-                }`}
-              >
-                {st}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {filteredAppointments.length === 0 ? (
-          <div className="p-8 text-center text-sm text-forest-900/60">
-            No appointments found for this filter.
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-cream-50 text-xs font-semibold text-forest-900/70 uppercase">
-                <tr>
-                  <th className="px-6 py-3">Patient</th>
-                  <th className="px-6 py-3">Therapy</th>
-                  <th className="px-6 py-3">Schedule</th>
-                  <th className="px-6 py-3">Status</th>
-                  <th className="px-6 py-3 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-forest-900/10">
-                {filteredAppointments.map((apt) => (
-                  <tr key={apt._id} className="hover:bg-cream-50/50">
-                    <td className="px-6 py-4">
-                      <p className="font-semibold text-forest-950">{apt.name}</p>
-                      <p className="text-xs text-forest-900/65">{apt.phone}</p>
-                      {apt.condition && (
-                        <p className="mt-0.5 text-xs text-gold-600">{apt.condition}</p>
-                      )}
-                    </td>
-                    <td className="px-6 py-4 text-xs font-medium text-forest-900">
-                      {apt.therapy}
-                    </td>
-                    <td className="px-6 py-4 text-xs text-forest-900/80">
-                      <p className="font-medium">{apt.preferredDate}</p>
-                      <p>{apt.preferredTime}</p>
-                    </td>
-                    <td className="px-6 py-4">
-                      <select
-                        value={apt.status}
-                        onChange={(e) =>
-                          void handleStatusChange(
-                            apt._id,
-                            e.target.value as AppointmentRecord['status']
-                          )
-                        }
-                        className={`rounded-full px-2.5 py-1 text-xs font-semibold capitalize focus:outline-none ${
-                          STATUS_BADGE[apt.status]
-                        }`}
-                      >
-                        <option value="pending">pending</option>
-                        <option value="confirmed">confirmed</option>
-                        <option value="completed">completed</option>
-                        <option value="cancelled">cancelled</option>
-                      </select>
-                    </td>
-                    <td className="px-6 py-4 text-right">
-                      <button
-                        type="button"
-                        onClick={() => void handleDeleteAppointment(apt._id)}
-                        aria-label="Delete appointment"
-                        className="cursor-pointer rounded-lg p-1.5 text-red-600 hover:bg-red-50"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
 
       {/* Recent Inquiries */}
       <section className="rounded-2xl border border-forest-900/10 bg-white shadow-2xs">

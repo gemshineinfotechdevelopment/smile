@@ -10,7 +10,6 @@ import { PageTransition } from './components/MotionPrimitives';
 import { LanguageProvider } from './context/LanguageContext';
 import { SiteDataProvider } from './context/SiteDataContext';
 import AboutPage from './pages/AboutPage';
-import BookAppointmentPage from './pages/BookAppointmentPage';
 import ConditionsPage from './pages/ConditionsPage';
 import ContactPage from './pages/ContactPage';
 import HomePage from './pages/HomePage';
@@ -75,14 +74,6 @@ function AppRoutes() {
             element={
               <PageTransition>
                 <AboutPage />
-              </PageTransition>
-            }
-          />
-          <Route
-            path="/book"
-            element={
-              <PageTransition>
-                <BookAppointmentPage />
               </PageTransition>
             }
           />

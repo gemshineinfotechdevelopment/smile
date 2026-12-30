@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { CalendarCheck, CheckCircle2, Clock, Sparkles, Users } from 'lucide-react';
+import { CheckCircle2, Sparkles, Users } from 'lucide-react';
 import { motion } from 'motion/react';
 import {
   HairlineRule,
@@ -9,7 +9,7 @@ import {
 } from '../components/MotionPrimitives';
 import { useLanguage } from '../context/LanguageContext';
 import { useSiteData } from '../context/SiteDataContext';
-import { DURATION, EASE_CALM, EASE_SNAPPY } from '../motion/tokens';
+import { EASE_CALM, EASE_SNAPPY } from '../motion/tokens';
 
 export default function TherapiesPage() {
   const { lang, t } = useLanguage();
@@ -28,7 +28,7 @@ export default function TherapiesPage() {
   }, [activeHash]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
@@ -40,7 +40,7 @@ export default function TherapiesPage() {
           <Sparkles className="h-4 w-4" />
           {lang === 'en' ? 'Natural & Drug-Free Healing' : 'இயற்கை மற்றும் பாதுகாப்பான சிகிச்சைகள்'}
         </span>
-        <h1 className="mt-2 font-display text-3xl font-bold text-forest-950 sm:text-4xl">
+        <h1 className="mt-2 font-display text-2xl font-bold text-forest-950 sm:text-4xl">
           <MaskedHeading immediate delay={0.08}>
             {lang === 'en' ? 'Our Specialized Therapies' : 'எங்கள் சிறப்பு சிகிச்சை முறைகள்'}
           </MaskedHeading>
@@ -52,15 +52,15 @@ export default function TherapiesPage() {
         </p>
       </motion.div>
 
-      {/* Quick Jump Pills with shared active indicator */}
-      <div className="mt-8 flex flex-wrap gap-2">
+      {/* Quick Jump Pills (horizontal swipe strip on mobile, wrap on desktop) */}
+      <div className="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1 sm:mt-8 sm:flex-wrap sm:overflow-visible sm:pb-0">
         {therapies.map((therapy) => {
           const isSelected = activePill === therapy.id;
           return (
             <Link
               key={therapy.id}
               to={`#${therapy.id}`}
-              className={`relative rounded-full px-4 py-1.5 text-xs font-semibold transition-colors duration-200 ${
+              className={`relative shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition-colors duration-200 ${
                 isSelected
                   ? 'text-gold-400'
                   : 'border border-forest-900/15 bg-white text-forest-900 hover:border-gold-500 hover:bg-gold-100/50'
@@ -106,7 +106,7 @@ export default function TherapiesPage() {
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-950/50 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-forest-950/40" />
                 </ImageCurtain>
 
-                  <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-7">
+                  <div className="flex flex-col justify-center p-5 sm:p-8 lg:col-span-7">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
@@ -116,7 +116,7 @@ export default function TherapiesPage() {
                           {therapy.badge && (
                             <span
                               className={`rounded-full px-3 py-0.5 text-xs font-semibold ${
-                                therapy.priorBookingRequired
+                                therapy.highlight
                                   ? 'bg-amber-300 text-forest-950'
                                   : 'border border-gold-400/40 bg-gold-400/20 text-gold-400'
                               }`}
@@ -125,24 +125,10 @@ export default function TherapiesPage() {
                             </span>
                           )}
                         </div>
-                        <h2 className="mt-2 font-display text-2xl font-bold sm:text-3xl">
+                        <h2 className="mt-2 font-display text-xl font-bold sm:text-3xl">
                           {t(therapy.name)}
                         </h2>
                       </div>
-
-                      <motion.div
-                        whileHover={{ y: -1 }}
-                        whileTap={{ scale: 0.97 }}
-                        transition={{ duration: DURATION.micro, ease: EASE_SNAPPY }}
-                      >
-                        <Link
-                          to={`/book?therapy=${therapy.id}`}
-                          className="inline-flex items-center gap-2 rounded-full bg-gold-400 px-5 py-2.5 text-xs font-bold text-forest-950 transition-colors duration-200 hover:bg-gold-500 sm:text-sm"
-                        >
-                          <CalendarCheck className="h-4 w-4" />
-                          <span>{lang === 'en' ? 'Book This Therapy' : 'பதிவு செய்ய'}</span>
-                        </Link>
-                      </motion.div>
                     </div>
                     <p className="mt-4 max-w-2xl text-sm leading-relaxed text-cream-100/90">
                       {t(therapy.whatIsIt)}
@@ -196,15 +182,6 @@ export default function TherapiesPage() {
                         </span>
                       ))}
                     </div>
-
-                    {therapy.priorBookingRequired && (
-                      <p className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-gold-100 px-3 py-1.5 text-xs font-semibold text-gold-600">
-                        <Clock className="h-3.5 w-3.5" />
-                        {lang === 'en'
-                          ? `Note: Prior appointment is required for ${t(therapy.name)} sessions.`
-                          : `குறிப்பு: ${t(therapy.name)} சிகிச்சைக்கு முன்பதிவு அவசியம்.`}
-                      </p>
-                    )}
                   </div>
                 </div>
               </article>

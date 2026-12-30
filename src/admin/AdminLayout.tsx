@@ -32,7 +32,7 @@ export default function AdminLayout() {
 
   return (
     <div className="flex min-h-screen bg-cream-50 text-forest-950">
-      {/* Desktop Sidebar */}
+      {/* Desktop Left Sidebar */}
       <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-gold-500/20 bg-forest-950 text-cream-50 lg:flex">
         <div>
           <div className="flex items-center gap-3 border-b border-white/10 px-5 py-5">
@@ -101,23 +101,23 @@ export default function AdminLayout() {
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Top Bar (especially for mobile + status bar) */}
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-forest-900/10 bg-white/95 px-4 py-3 backdrop-blur-sm sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
+        {/* Top Bar */}
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-forest-900/10 bg-white/95 px-4 py-3 backdrop-blur-sm sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-2.5">
             <button
               type="button"
               onClick={() => setSidebarOpen((p) => !p)}
-              className="rounded-lg p-2 text-forest-900 hover:bg-forest-100 lg:hidden"
+              className="shrink-0 rounded-lg p-2 text-forest-900 hover:bg-forest-100 lg:hidden"
               aria-label="Toggle admin menu"
             >
               {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
-            <span className="font-display text-lg font-bold text-forest-950">
-              Smile Wellness Center — Admin
+            <span className="truncate font-display text-base font-bold text-forest-950 sm:text-lg">
+              Smile Wellness — Admin
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <span
               className={`hidden rounded-full px-3 py-1 text-xs font-semibold sm:inline-flex ${
                 dbConnected
@@ -125,11 +125,11 @@ export default function AdminLayout() {
                   : 'bg-amber-50 text-amber-800'
               }`}
             >
-              {dbConnected ? 'MongoDB Atlas Connected' : 'Local Storage Fallback (DB Offline)'}
+              {dbConnected ? 'MongoDB Atlas Connected' : 'Local Preview (DB Offline)'}
             </span>
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-forest-900/15 px-3.5 py-1.5 text-xs font-semibold text-forest-900 hover:bg-forest-50 lg:hidden"
+              className="inline-flex items-center gap-1.5 rounded-full border border-forest-900/15 px-3 py-1.5 text-xs font-semibold text-forest-900 hover:bg-forest-50 lg:hidden"
             >
               <span>Site</span>
               <ExternalLink className="h-3 w-3" />
@@ -157,10 +157,20 @@ export default function AdminLayout() {
                   <span>{item.label}</span>
                 </NavLink>
               ))}
+              <div className="mt-2 flex items-center gap-2 rounded-xl bg-white/5 px-3.5 py-2 text-xs">
+                <Database
+                  className={`h-3.5 w-3.5 shrink-0 ${
+                    dbConnected ? 'text-emerald-400' : 'text-amber-300'
+                  }`}
+                />
+                <span className="text-cream-100/80">
+                  {dbConnected ? 'MongoDB Atlas Live' : 'Local Preview Mode'}
+                </span>
+              </div>
               <button
                 type="button"
                 onClick={logout}
-                className="mt-2 flex w-full items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold text-red-200 hover:bg-red-500/15"
+                className="mt-1 flex w-full items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-red-200 hover:bg-red-500/15"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>Sign Out</span>

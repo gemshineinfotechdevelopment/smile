@@ -1,6 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
-import FloatingContactBar from './FloatingContactBar';
 import Footer from './Footer';
 import Navbar from './Navbar';
 
@@ -16,7 +15,6 @@ export default function Layout({ children }: { children: ReactNode }) {
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
-      <FloatingContactBar />
     </div>
   );
 }

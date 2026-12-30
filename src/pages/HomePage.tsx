@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import {
   Activity,
   ArrowRight,
-  CalendarCheck,
   CheckCircle2,
   HeartHandshake,
   Leaf,
@@ -33,7 +32,7 @@ export default function HomePage() {
   return (
     <div>
       {/* Full-Bleed Editorial Hero Section (Seamless Feathered Canvas) */}
-      <section className="relative flex min-h-[540px] items-center overflow-hidden bg-[radial-gradient(ellipse_at_85%_45%,#283626_0%,#0f2918_45%,#062815_100%)] text-cream-50 lg:min-h-[620px]">
+      <section className="relative flex min-h-[460px] items-center overflow-hidden bg-[radial-gradient(ellipse_at_85%_45%,#283626_0%,#0f2918_45%,#062815_100%)] text-cream-50 sm:min-h-[540px] lg:min-h-[620px]">
         <motion.img
           initial={{ scale: 1.04 }}
           animate={{ scale: 1 }}
@@ -51,21 +50,21 @@ export default function HomePage() {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-forest-950/90 via-forest-950/70 to-forest-950/45 lg:hidden" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-950/40 via-transparent to-forest-950/20" />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 md:py-24 lg:px-8">
           <div className="max-w-2xl">
             <motion.span
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.38, delay: 0.04, ease: EASE_CALM }}
-              className="inline-flex items-center gap-2 rounded-full border border-gold-400/45 bg-forest-950/60 px-3.5 py-1 text-xs font-semibold tracking-wide text-gold-400 backdrop-blur-xs"
+              className="inline-flex items-center gap-2 rounded-full border border-gold-400/45 bg-forest-950/60 px-3 py-1 text-[11px] font-semibold tracking-wide text-gold-400 backdrop-blur-xs sm:px-3.5 sm:text-xs"
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
               {lang === 'en'
                 ? 'First Time in Sivakasi • Chiropractic & Holistic Healing'
                 : 'சிவகாசியில் முதல்முறையாக • கைரோபிராக்டிக் & இயற்கை சிகிச்சை'}
             </motion.span>
 
-            <h1 className="mt-5 font-display text-4xl font-bold leading-[1.12] text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 font-display text-3xl font-bold leading-[1.15] text-white sm:text-5xl lg:text-6xl">
               <MaskedHeading immediate delay={0.1}>
                 {t(clinicInfo.tagline)}
               </MaskedHeading>
@@ -75,7 +74,7 @@ export default function HomePage() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.42, delay: 0.2, ease: EASE_CALM }}
-              className="mt-5 max-w-xl text-base leading-relaxed text-cream-100/90 sm:text-lg"
+              className="mt-4 max-w-xl text-sm leading-relaxed text-cream-100/90 sm:mt-5 sm:text-lg"
             >
               {lang === 'en'
                 ? 'Drug-free, natural recovery for spine alignment, nerve pain, migraines, joint stiffness, and holistic body balance—blending modern Chiropractic & Scalp Acupuncture with traditional Raja Varma & Reflexology.'
@@ -86,31 +85,15 @@ export default function HomePage() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.26, ease: EASE_CALM }}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
+              className="mt-7 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5"
             >
               <motion.div
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: DURATION.micro, ease: EASE_SNAPPY }}
               >
                 <Link
-                  to="/book"
-                  className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 px-6 py-3 text-sm font-bold text-forest-950 shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl"
-                >
-                  <CalendarCheck className="h-4 w-4" />
-                  <span>{lang === 'en' ? 'Book Appointment' : 'இன்றே பதிவு செய்யுங்கள்'}</span>
-                  <GlideArrow className="h-4 w-4">
-                    <ArrowRight className="h-4 w-4" />
-                  </GlideArrow>
-                </Link>
-              </motion.div>
-
-              <motion.div
-                whileTap={{ scale: 0.98 }}
-                transition={{ duration: DURATION.micro, ease: EASE_SNAPPY }}
-              >
-                <Link
                   to="/therapies"
-                  className="group inline-flex items-center gap-2 rounded-full border border-cream-100/35 bg-forest-950/45 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/15"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 px-6 py-3 text-sm font-bold text-forest-950 shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl sm:w-auto"
                 >
                   <span>{lang === 'en' ? 'Explore 7 Therapies' : 'சிகிச்சைகளைப் பார்க்க'}</span>
                   <GlideArrow className="h-4 w-4">
@@ -119,9 +102,24 @@ export default function HomePage() {
                 </Link>
               </motion.div>
 
+              <motion.div
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: DURATION.micro, ease: EASE_SNAPPY }}
+              >
+                <Link
+                  to="/conditions"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-cream-100/35 bg-forest-950/45 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/15 sm:w-auto"
+                >
+                  <span>{lang === 'en' ? '30 Pain Solutions' : '30 வலிகளுக்குத் தீர்வு'}</span>
+                  <GlideArrow className="h-4 w-4">
+                    <ArrowRight className="h-4 w-4" />
+                  </GlideArrow>
+                </Link>
+              </motion.div>
+
               <a
                 href={clinicInfo.phoneHref}
-                className="inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold text-gold-400 transition-colors duration-200 hover:text-gold-100"
+                className="inline-flex items-center justify-center gap-2 px-3 py-2 text-sm font-semibold text-gold-400 transition-colors duration-200 hover:text-gold-100 sm:justify-start"
               >
                 <Phone className="h-4 w-4" />
                 <span>{clinicInfo.phoneDisplay}</span>
@@ -347,35 +345,35 @@ export default function HomePage() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-gradient-to-r from-forest-900 via-forest-800 to-forest-950 p-8 text-white shadow-xl md:flex-row md:items-center md:p-10">
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
+        <div className="flex flex-col items-stretch justify-between gap-6 rounded-3xl bg-gradient-to-r from-forest-900 via-forest-800 to-forest-950 p-6 text-white shadow-xl sm:p-8 md:flex-row md:items-center md:p-10">
           <div>
-            <h2 className="font-display text-2xl font-bold sm:text-3xl">
+            <h2 className="font-display text-xl font-bold sm:text-3xl">
               {lang === 'en'
                 ? 'Ready for a Pain-Free, Balanced Life?'
                 : 'வலியில்லா ஆரோக்கியமான வாழ்விற்கு இன்றே பதிவு செய்யுங்கள்!'}
             </h2>
-            <p className="mt-2 text-sm text-cream-100/85">
+            <p className="mt-2 text-xs text-cream-100/85 sm:text-sm">
               {t(clinicInfo.address)} • {clinicInfo.phoneDisplay}
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <motion.div
               whileHover={{ y: -1.5 }}
               whileTap={{ scale: 0.97 }}
               transition={{ duration: DURATION.micro, ease: EASE_SNAPPY }}
             >
               <Link
-                to="/book"
-                className="inline-flex items-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-bold text-forest-950 transition-colors duration-200 hover:bg-gold-500"
+                to="/therapies"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-bold text-forest-950 transition-colors duration-200 hover:bg-gold-500 sm:w-auto"
               >
-                <CalendarCheck className="h-4 w-4" />
-                <span>{lang === 'en' ? 'Book Your Session' : 'முன்பதிவு செய்ய'}</span>
+                <span>{lang === 'en' ? 'Explore Our Therapies' : 'சிகிச்சைகளைப் பார்க்க'}</span>
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </motion.div>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white/10"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white/10 sm:w-auto"
             >
               <span>{lang === 'en' ? 'Contact Clinic' : 'தொடர்பு கொள்ள'}</span>
             </Link>

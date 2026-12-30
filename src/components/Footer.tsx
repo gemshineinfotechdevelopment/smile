@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Clock, MapPin, Phone } from 'lucide-react';
 import logoImg from '../assets/smile-logo.jpg';
 import { useLanguage } from '../context/LanguageContext';
 import { useSiteData } from '../context/SiteDataContext';
@@ -9,7 +9,7 @@ export default function Footer() {
   const { clinicInfo } = useSiteData();
 
   return (
-    <footer className="border-t border-gold-500/30 bg-forest-950 pb-20 text-cream-100 md:pb-0">
+    <footer className="border-t border-gold-500/30 bg-forest-950 text-cream-100">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         {/* Brand */}
         <div>
@@ -77,11 +77,6 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link to="/book" className="transition hover:text-gold-400">
-                {lang === 'en' ? 'Book Appointment' : 'முன்பதிவு செய்ய'}
-              </Link>
-            </li>
-            <li>
               <Link to="/contact" className="transition hover:text-gold-400">
                 {lang === 'en' ? 'Contact & Location' : 'தொடர்பு மற்றும் முகவரி'}
               </Link>
@@ -108,17 +103,6 @@ export default function Footer() {
             <li className="flex items-start gap-2.5">
               <Clock className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
               <span className="text-xs leading-relaxed">{t(clinicInfo.hours)}</span>
-            </li>
-            <li>
-              <a
-                href={clinicInfo.whatsappHref}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-forest-900 px-4 py-1.5 text-xs font-semibold text-gold-400 transition hover:bg-gold-500 hover:text-forest-950"
-              >
-                <MessageCircle className="h-3.5 w-3.5" />
-                <span>{lang === 'en' ? 'WhatsApp Consultation' : 'வாட்ஸ்அப் ஆலோசனை'}</span>
-              </a>
             </li>
           </ul>
         </div>

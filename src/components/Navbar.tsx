@@ -210,16 +210,21 @@ export default function Navbar() {
                 <div>
                   {/* Sidebar Header */}
                   <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-                    <div className="flex min-w-0 items-center gap-2.5">
+                    <div className="flex min-w-0 items-center gap-3">
                       <BrandLogo
                         alt="Smile Wellness Center"
-                        sizePx={36}
+                        sizePx={40}
                         mobileScale={1}
-                        borderClassName="border border-gold-400"
+                        borderClassName="border-2 border-gold-400"
                       />
-                      <span className="font-display text-sm font-bold leading-tight text-white">
-                        {t(clinicInfo.name)}
-                      </span>
+                      <div className="min-w-0">
+                        <span className="block font-display text-sm font-bold leading-tight text-white">
+                          {t(clinicInfo.name)}
+                        </span>
+                        <span className="block text-[9px] font-medium tracking-wider text-gold-400 uppercase">
+                          {t(clinicInfo.motto)}
+                        </span>
+                      </div>
                     </div>
                     <button
                       type="button"

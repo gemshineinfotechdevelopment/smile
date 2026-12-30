@@ -768,6 +768,24 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
     };
   }, [settings]);
 
+  // Keep browser tab favicon & title synced with Admin Settings logo and clinic name
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const iconHref = clinicInfo.logo.url?.trim() || '/smile-logo.jpg';
+    let link = document.querySelector<HTMLLinkElement>("link[rel='icon']");
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'icon';
+      document.head.appendChild(link);
+    }
+    if (link.href !== iconHref && !link.href.endsWith(iconHref)) {
+      link.href = iconHref;
+    }
+    if (clinicInfo.name.en) {
+      document.title = `${clinicInfo.name.en} | ${clinicInfo.motto.en}`;
+    }
+  }, [clinicInfo.logo.url, clinicInfo.name.en, clinicInfo.motto.en]);
+
   return (
     <SiteDataContext.Provider
       value={{

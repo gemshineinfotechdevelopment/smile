@@ -138,7 +138,14 @@ export default function AdminLayout() {
             >
               <Menu className="h-5 w-5" />
             </button>
-            <span className="font-display text-base font-bold text-forest-950 sm:text-lg">
+            <BrandLogo
+              alt="Smile Wellness Center"
+              sizePx={32}
+              mobileScale={1}
+              borderClassName="border border-gold-500/60"
+              className="lg:hidden"
+            />
+            <span className="truncate font-display text-base font-bold text-forest-950 sm:text-lg">
               Smile Wellness — Admin
             </span>
           </div>

@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, SyntheticEvent } from 'react';
 import defaultLogoImg from '../assets/smile-logo.jpg';
 import { useSiteData, type LogoSettingsData } from '../context/SiteDataContext';
 
@@ -35,6 +35,15 @@ export default function BrandLogo({
   const style: CSSProperties = {
     width: `clamp(${minMobileSize}px, 10vw, ${baseSize}px)`,
     height: `clamp(${minMobileSize}px, 10vw, ${baseSize}px)`,
+    minWidth: `${minMobileSize}px`,
+    minHeight: `${minMobileSize}px`,
+  };
+
+  const handleError = (e: SyntheticEvent<HTMLImageElement>) => {
+    const img = e.currentTarget;
+    if (img.dataset.fallbackApplied) return;
+    img.dataset.fallbackApplied = 'true';
+    img.src = defaultLogoImg;
   };
 
   return (
@@ -42,7 +51,8 @@ export default function BrandLogo({
       src={src}
       alt={alt}
       style={style}
-      className={`shrink-0 object-cover shadow-sm ${SHAPE_CLASS[logo.shape]} ${
+      onError={handleError}
+      className={`block shrink-0 object-cover shadow-sm ${SHAPE_CLASS[logo.shape]} ${
         logo.showBorder ? borderClassName : ''
       } ${className}`}
     />

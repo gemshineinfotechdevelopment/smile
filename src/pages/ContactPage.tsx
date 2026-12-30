@@ -85,7 +85,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          <div className="hidden gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             <motion.a
               whileTap={{ scale: 0.98 }}
               href={clinicInfo.phoneHref}

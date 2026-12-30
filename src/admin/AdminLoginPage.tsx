@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, Eye, EyeOff, Lock, User } from 'lucide-react';
 import { motion } from 'motion/react';
-import logoImg from '../assets/smile-logo.jpg';
+import BrandLogo from '../components/BrandLogo';
 import { EASE_CALM } from '../motion/tokens';
 import { useAdmin } from './AdminContext';
 
@@ -38,10 +38,12 @@ export default function AdminLoginPage() {
 
         <div className="p-8">
           <div className="text-center">
-            <img
-              src={logoImg}
+            <BrandLogo
               alt="Smile Wellness Center"
-              className="mx-auto h-16 w-16 rounded-full border-2 border-forest-700/30 object-cover shadow-sm"
+              sizePx={64}
+              mobileScale={0.9}
+              borderClassName="border-2 border-forest-700/30"
+              className="mx-auto"
             />
             <h1 className="mt-4 font-display text-2xl font-bold text-forest-900">
               Admin Sign In

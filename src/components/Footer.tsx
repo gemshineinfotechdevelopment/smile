@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Clock, MapPin, Phone } from 'lucide-react';
-import logoImg from '../assets/smile-logo.jpg';
+import BrandLogo from './BrandLogo';
 import { useLanguage } from '../context/LanguageContext';
 import { useSiteData } from '../context/SiteDataContext';
 
@@ -14,10 +14,10 @@ export default function Footer() {
         {/* Brand */}
         <div>
           <div className="flex items-center gap-3">
-            <img
-              src={logoImg}
+            <BrandLogo
               alt="Smile Wellness Center"
-              className="h-14 w-14 rounded-full border-2 border-gold-400 object-cover"
+              sizePx={Math.max(48, Math.min(72, clinicInfo.logo.size + 8))}
+              borderClassName="border-2 border-gold-400"
             />
             <div>
               <h3 className="font-display text-lg font-bold text-white">

@@ -21,6 +21,13 @@ export interface ManagedTherapy extends Therapy {
   imageUrl?: string;
 }
 
+export interface LogoSettingsData {
+  url: string;
+  size: number;
+  shape: 'circle' | 'rounded' | 'square';
+  showBorder: boolean;
+}
+
 export interface ClinicSettingsData {
   name: BiText;
   motto: BiText;
@@ -30,9 +37,11 @@ export interface ClinicSettingsData {
   phoneDisplay: string;
   whatsappNumber: string;
   hours: BiText;
+  logo?: LogoSettingsData;
 }
 
 export interface LiveClinicInfo extends ClinicSettingsData {
+  logo: LogoSettingsData;
   phoneHref: string;
   whatsappHref: string;
 }
@@ -79,6 +88,14 @@ interface SiteDataContextValue {
 const LOCAL_THERAPIES_KEY = 'smile_local_therapies_v1';
 const LOCAL_SETTINGS_KEY = 'smile_local_settings_v1';
 
+// eslint-disable-next-line react-refresh/only-export-components
+export const DEFAULT_LOGO_SETTINGS: LogoSettingsData = {
+  url: '',
+  size: 48,
+  shape: 'circle',
+  showBorder: true,
+};
+
 const DEFAULT_SETTINGS: ClinicSettingsData = {
   name: CLINIC_INFO.name,
   motto: CLINIC_INFO.motto,
@@ -88,6 +105,7 @@ const DEFAULT_SETTINGS: ClinicSettingsData = {
   phoneDisplay: CLINIC_INFO.phoneDisplay,
   whatsappNumber: '919087908081',
   hours: CLINIC_INFO.hours,
+  logo: DEFAULT_LOGO_SETTINGS,
 };
 
 function resolveImage(imageKey?: string, imageUrl?: string): string {
@@ -410,8 +428,27 @@ export function SiteDataProvider({ children }: { children: ReactNode }) {
   const clinicInfo = useMemo<LiveClinicInfo>(() => {
     const cleanPhone = settings.phoneDisplay.replace(/\s+/g, '');
     const cleanWhatsapp = settings.whatsappNumber.replace(/[^0-9]/g, '');
+    const rawLogo = settings.logo;
+    const resolvedLogo: LogoSettingsData = {
+      url: typeof rawLogo?.url === 'string' ? rawLogo.url : '',
+      size:
+        typeof rawLogo?.size === 'number' && !Number.isNaN(rawLogo.size)
+          ? Math.min(80, Math.max(32, rawLogo.size))
+          : DEFAULT_LOGO_SETTINGS.size,
+      shape:
+        rawLogo?.shape === 'rounded' ||
+        rawLogo?.shape === 'square' ||
+        rawLogo?.shape === 'circle'
+          ? rawLogo.shape
+          : DEFAULT_LOGO_SETTINGS.shape,
+      showBorder:
+        typeof rawLogo?.showBorder === 'boolean'
+          ? rawLogo.showBorder
+          : DEFAULT_LOGO_SETTINGS.showBorder,
+    };
     return {
       ...settings,
+      logo: resolvedLogo,
       phoneHref: `tel:+91${cleanPhone}`,
       whatsappHref: `https://wa.me/${cleanWhatsapp}?text=Hello%20Smile%20Wellness%20Center%2C%20I%20would%20like%20to%20know%20more%20about%20your%20therapies%20and%20facilities.`,
     };

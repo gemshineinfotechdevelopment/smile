@@ -119,7 +119,7 @@ export default function HomePage() {
 
               <a
                 href={clinicInfo.phoneHref}
-                className="inline-flex items-center justify-center gap-2 px-3 py-2 text-sm font-semibold text-gold-400 transition-colors duration-200 hover:text-gold-100 sm:justify-start"
+                className="hidden items-center gap-2 px-3 py-2 text-sm font-semibold text-gold-400 transition-colors duration-200 hover:text-gold-100 sm:inline-flex"
               >
                 <Phone className="h-4 w-4" />
                 <span>{clinicInfo.phoneDisplay}</span>

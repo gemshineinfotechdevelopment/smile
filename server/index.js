@@ -23,7 +23,7 @@ app.use(
     credentials: true,
   })
 );
-app.use(express.json());
+app.use(express.json({ limit: '2mb' }));
 
 app.get('/', (_req, res) => {
   res.json({ message: 'Smile Wellness Center API server is running' });

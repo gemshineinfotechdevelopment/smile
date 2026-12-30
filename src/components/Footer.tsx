@@ -54,7 +54,7 @@ export default function Footer() {
             </li>
             <li>
               <Link to="/conditions" className="transition hover:text-gold-400">
-                {lang === 'en' ? '30 Pain Solutions' : '30 வகையான வலிகள்'}
+                {lang === 'en' ? 'Pain Conditions' : 'வலிகள் & தீர்வுகள்'}
               </Link>
             </li>
             <li>

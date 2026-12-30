@@ -1,7 +1,8 @@
 import { Router } from 'express';
 import { ensureDbConnected } from '../middleware/ensureDb.js';
 import { requireAdmin } from '../middleware/requireAdmin.js';
-import Inquiry from '../models/Inquiry.js';
+import Condition from '../models/Condition.js';
+import Program from '../models/Program.js';
 import Therapy from '../models/Therapy.js';
 
 const router = Router();
@@ -18,21 +19,19 @@ router.post('/verify', requireAdmin, (req, res) => {
 
 router.get('/overview', requireAdmin, async (_req, res) => {
   try {
-    const [totalInquiries, newInquiries, totalTherapies, inquiries] = await Promise.all([
-      Inquiry.countDocuments(),
-      Inquiry.countDocuments({ status: 'new' }),
+    const [totalTherapies, totalConditions, totalPrograms] = await Promise.all([
       Therapy.countDocuments(),
-      Inquiry.find().sort({ createdAt: -1 }).limit(25),
+      Condition.countDocuments(),
+      Program.countDocuments(),
     ]);
 
     return res.json({
       dbConnected: true,
       stats: {
-        totalInquiries,
-        newInquiries,
         totalTherapies,
+        totalConditions,
+        totalPrograms,
       },
-      inquiries,
     });
   } catch (error) {
     return res.status(500).json({ message: error.message || 'Failed to load overview.' });

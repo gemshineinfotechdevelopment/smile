@@ -21,13 +21,11 @@ import {
 } from '../components/MotionPrimitives';
 import { useLanguage } from '../context/LanguageContext';
 import { useSiteData } from '../context/SiteDataContext';
-import { WHY_CHOOSE_US } from '../data/clinicData';
-import { PAIN_CONDITIONS } from '../data/conditionsData';
 import { DURATION, EASE_CALM, EASE_SNAPPY } from '../motion/tokens';
 
 export default function HomePage() {
   const { lang, t } = useLanguage();
-  const { therapies, clinicInfo } = useSiteData();
+  const { therapies, conditions, about, clinicInfo } = useSiteData();
 
   return (
     <div>
@@ -110,7 +108,7 @@ export default function HomePage() {
                   to="/conditions"
                   className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-cream-100/35 bg-forest-950/45 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/15 sm:w-auto"
                 >
-                  <span>{lang === 'en' ? '30 Pain Solutions' : '30 வலிகளுக்குத் தீர்வு'}</span>
+                  <span>{lang === 'en' ? 'Pain Solutions' : 'வலிகளுக்குத் தீர்வு'}</span>
                   <GlideArrow className="h-4 w-4">
                     <ArrowRight className="h-4 w-4" />
                   </GlideArrow>
@@ -138,7 +136,11 @@ export default function HomePage() {
               </div>
               <div className="flex items-center gap-2">
                 <Activity className="h-4 w-4 text-gold-400" />
-                <span>{lang === 'en' ? '30+ Pain Conditions Treated' : '30 வகையான வலிகளுக்கு சிகிச்சை'}</span>
+                <span>
+                  {lang === 'en'
+                    ? `${conditions.length} Pain Conditions Treated`
+                    : `${conditions.length} வகையான வலிகளுக்கு சிகிச்சை`}
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-gold-400" />
@@ -241,7 +243,7 @@ export default function HomePage() {
         </StaggerGroup>
       </section>
 
-      {/* 30 Pain Conditions Preview */}
+      {/* Pain Conditions Preview */}
       <section className="border-y border-gold-500/20 bg-cream-100/70 py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
@@ -250,8 +252,8 @@ export default function HomePage() {
             </span>
             <h2 className="mt-1 font-display text-3xl font-bold text-forest-950">
               {lang === 'en'
-                ? '30 Types of Pain Effectively Treated'
-                : 'உடலில் ஏற்படும் 30 வகையான வலிகளுக்கு திறம்பட சிகிச்சை'}
+                ? 'Pain Conditions Effectively Treated'
+                : 'உடலில் ஏற்படும் வலிகளுக்கு திறம்பட சிகிச்சை'}
             </h2>
             <p className="mx-auto mt-2 max-w-2xl text-sm text-forest-900/75">
               {lang === 'en'
@@ -261,14 +263,14 @@ export default function HomePage() {
           </div>
 
           <div className="mt-8 grid gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-            {PAIN_CONDITIONS.slice(0, 15).map((item) => (
+            {conditions.slice(0, 15).map((item) => (
               <Link
                 key={item.id}
                 to={`/conditions?q=${encodeURIComponent(item.name.en)}`}
                 className="flex items-center gap-2.5 rounded-xl border border-forest-900/10 bg-white px-3.5 py-2.5 text-sm font-medium text-forest-900 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-500 hover:bg-gold-100/40 active:scale-[0.99]"
               >
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-forest-900 text-xs font-bold text-gold-400">
-                  {item.id}
+                  {item.order}
                 </span>
                 <span className="truncate">{t(item.name)}</span>
               </Link>
@@ -288,8 +290,8 @@ export default function HomePage() {
               >
                 <span>
                   {lang === 'en'
-                    ? 'Search All 30 Pain Solutions'
-                    : 'அனைத்து 30 வலிகளையும் பார்க்க'}
+                    ? 'Search All Pain Conditions'
+                    : 'அனைத்து வலிகளையும் பார்க்க'}
                 </span>
                 <ArrowRight className="h-4 w-4 text-gold-400" />
               </Link>
@@ -327,7 +329,7 @@ export default function HomePage() {
           </div>
 
           <StaggerGroup className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-            {WHY_CHOOSE_US.map((pillar, idx) => (
+            {about.whyChooseUs.map((pillar, idx) => (
               <StaggerItem key={idx}>
                 <div className="h-full rounded-2xl border border-forest-900/10 bg-white p-5 shadow-2xs transition-colors duration-200 hover:border-gold-500/40">
                   <CheckCircle2 className="h-6 w-6 text-forest-700" />

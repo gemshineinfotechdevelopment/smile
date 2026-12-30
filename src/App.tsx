@@ -2,6 +2,9 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { AnimatePresence, MotionConfig } from 'motion/react';
 import { AdminProvider } from './admin/AdminContext';
 import AdminLayout from './admin/AdminLayout';
+import AdminAboutPage from './admin/pages/AdminAboutPage';
+import AdminConditionsPage from './admin/pages/AdminConditionsPage';
+import AdminProgramsPage from './admin/pages/AdminProgramsPage';
 import AdminTherapiesPage from './admin/pages/AdminTherapiesPage';
 import DashboardPage from './admin/pages/DashboardPage';
 import SettingsPage from './admin/pages/SettingsPage';
@@ -26,6 +29,9 @@ function AppRoutes() {
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<DashboardPage />} />
           <Route path="therapies" element={<AdminTherapiesPage />} />
+          <Route path="conditions" element={<AdminConditionsPage />} />
+          <Route path="programs" element={<AdminProgramsPage />} />
+          <Route path="about" element={<AdminAboutPage />} />
           <Route path="settings" element={<SettingsPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/admin" replace />} />

@@ -3,8 +3,9 @@ import cors from 'cors';
 import express from 'express';
 import { connectDB } from './config/db.js';
 import adminRoutes from './routes/adminRoutes.js';
+import conditionRoutes from './routes/conditionRoutes.js';
 import healthRoutes from './routes/healthRoutes.js';
-import inquiryRoutes from './routes/inquiryRoutes.js';
+import programRoutes from './routes/programRoutes.js';
 import settingRoutes from './routes/settingRoutes.js';
 import therapyRoutes from './routes/therapyRoutes.js';
 
@@ -31,7 +32,8 @@ app.get('/', (_req, res) => {
 
 app.use('/api', healthRoutes);
 app.use('/api/admin', adminRoutes);
-app.use('/api/inquiries', inquiryRoutes);
+app.use('/api/conditions', conditionRoutes);
+app.use('/api/programs', programRoutes);
 app.use('/api/therapies', therapyRoutes);
 app.use('/api/settings', settingRoutes);
 

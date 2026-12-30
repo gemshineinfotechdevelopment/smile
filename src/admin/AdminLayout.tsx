@@ -4,11 +4,14 @@ import { Link, NavLink, Outlet } from 'react-router-dom';
 import {
   Database,
   ExternalLink,
+  Info,
+  Layers,
   LayoutDashboard,
   LogOut,
   Menu,
   Settings,
   Sparkles,
+  Stethoscope,
   X,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -21,6 +24,9 @@ import AdminLoginPage from './AdminLoginPage';
 const ADMIN_LINKS = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/admin/therapies', label: 'Therapies', icon: Sparkles, end: false },
+  { to: '/admin/conditions', label: 'Conditions', icon: Stethoscope, end: false },
+  { to: '/admin/programs', label: 'Programs', icon: Layers, end: false },
+  { to: '/admin/about', label: 'About Page', icon: Info, end: false },
   { to: '/admin/settings', label: 'Settings', icon: Settings, end: false },
 ];
 

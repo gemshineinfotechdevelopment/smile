@@ -17,7 +17,7 @@ import { DURATION, EASE_CALM, EASE_SNAPPY } from '../motion/tokens';
 const NAV_ITEMS: Array<{ to: string; label: BiText }> = [
   { to: '/', label: { en: 'Home', ta: 'முகப்பு' } },
   { to: '/therapies', label: { en: 'Therapies', ta: 'சிகிச்சைகள்' } },
-  { to: '/conditions', label: { en: '30 Conditions', ta: '30 வலிகள்' } },
+  { to: '/conditions', label: { en: 'Conditions', ta: 'வலிகள்' } },
   { to: '/programs', label: { en: 'Programs', ta: 'நலத் திட்டங்கள்' } },
   { to: '/about', label: { en: 'About', ta: 'எங்களைப் பற்றி' } },
   { to: '/contact', label: { en: 'Contact', ta: 'தொடர்புக்கு' } },

@@ -17,7 +17,7 @@ export const CONDITION_CATEGORIES: Array<{
   id: ConditionCategory | 'all';
   label: BiText;
 }> = [
-  { id: 'all', label: { en: 'All 30 Conditions', ta: 'அனைத்து 30 வலிகள்' } },
+  { id: 'all', label: { en: 'All Conditions', ta: 'அனைத்து வலிகள்' } },
   { id: 'spine', label: { en: 'Spine, Back & Neck', ta: 'முதுகு & கழுத்து' } },
   { id: 'joints', label: { en: 'Joints, Legs & Arms', ta: 'மூட்டு, கை & கால்' } },
   { id: 'nerve-head', label: { en: 'Nerve, Head & Sensory', ta: 'நரம்பு, தலை & உணர்வு' } },

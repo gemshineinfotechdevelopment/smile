@@ -11,22 +11,20 @@ import {
 import { AnimatePresence, motion } from 'motion/react';
 import { MaskedHeading } from '../components/MotionPrimitives';
 import { useLanguage } from '../context/LanguageContext';
-import { useSiteData, type ManagedTherapy } from '../context/SiteDataContext';
+import { useSiteData, type ManagedCondition, type ManagedTherapy } from '../context/SiteDataContext';
 import {
   CONDITION_CATEGORIES,
-  PAIN_CONDITIONS,
   type ConditionCategory,
-  type PainCondition,
 } from '../data/conditionsData';
 import { DURATION, EASE_CALM, EASE_SNAPPY } from '../motion/tokens';
 
 export default function ConditionsPage() {
   const { lang, t } = useLanguage();
-  const { therapies } = useSiteData();
+  const { therapies, conditions } = useSiteData();
   const [searchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get('q') ?? '');
   const [activeCategory, setActiveCategory] = useState<ConditionCategory | 'all'>('all');
-  const [selectedCondition, setSelectedCondition] = useState<PainCondition | null>(null);
+  const [selectedCondition, setSelectedCondition] = useState<ManagedCondition | null>(null);
 
   const therapyMap = useMemo(() => {
     const map = new Map<string, ManagedTherapy>();
@@ -36,16 +34,16 @@ export default function ConditionsPage() {
 
   const filteredConditions = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return PAIN_CONDITIONS.filter((c) => {
+    return conditions.filter((c) => {
       const matchesCat = activeCategory === 'all' || c.category === activeCategory;
       const matchesText =
         !q ||
         c.name.en.toLowerCase().includes(q) ||
         c.name.ta.toLowerCase().includes(q) ||
-        String(c.id) === q;
+        String(c.order) === q;
       return matchesCat && matchesText;
     });
-  }, [activeCategory, query]);
+  }, [conditions, activeCategory, query]);
 
   // Close modal with Escape and lock background scroll while open
   useEffect(() => {
@@ -87,8 +85,8 @@ export default function ConditionsPage() {
         <h1 className="mt-2 font-display text-2xl font-bold text-forest-950 sm:text-4xl">
           <MaskedHeading immediate delay={0.08}>
             {lang === 'en'
-              ? '30 Pain & Health Conditions Treated'
-              : 'சிகிச்சை அளிக்கப்படும் 30 வகையான வலிகள்'}
+              ? 'Pain & Health Conditions Treated'
+              : 'சிகிச்சை அளிக்கப்படும் வலிகள்'}
           </MaskedHeading>
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-forest-900/75 sm:text-base">
@@ -172,8 +170,8 @@ export default function ConditionsPage() {
             className="font-medium"
           >
             {lang === 'en'
-              ? `Showing ${filteredConditions.length} of ${PAIN_CONDITIONS.length} conditions — tap a card to view details`
-              : `${PAIN_CONDITIONS.length}-ல் ${filteredConditions.length} வலிகள் — விவரங்களுக்கு கார்டை கிளிக் செய்யவும்`}
+              ? `Showing ${filteredConditions.length} of ${conditions.length} conditions — tap a card to view details`
+              : `${conditions.length}-ல் ${filteredConditions.length} வலிகள் — விவரங்களுக்கு கார்டை கிளிக் செய்யவும்`}
           </motion.span>
         </AnimatePresence>
       </div>
@@ -221,7 +219,7 @@ export default function ConditionsPage() {
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-forest-900 text-xs font-bold text-gold-400">
-                      {condition.id}
+                      {condition.order}
                     </span>
                     <span className="rounded-full bg-cream-100 px-2.5 py-0.5 text-[11px] font-medium text-forest-800">
                       {t(
@@ -307,7 +305,7 @@ export default function ConditionsPage() {
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gold-400 text-xs font-bold text-forest-950">
-                      {selectedCondition.id}
+                      {selectedCondition.order}
                     </span>
                     <span className="rounded-full border border-gold-400/40 bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-gold-400">
                       {t(

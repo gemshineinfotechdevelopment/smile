@@ -16,14 +16,13 @@ import {
   StaggerItem,
 } from '../components/MotionPrimitives';
 import { useLanguage } from '../context/LanguageContext';
-import { useSiteData } from '../context/SiteDataContext';
-import { WELLNESS_PROGRAMS, type WellnessProgram } from '../data/programsData';
+import { useSiteData, type ManagedProgram } from '../context/SiteDataContext';
 import { EASE_CALM } from '../motion/tokens';
 
 export default function ProgramsPage() {
   const { lang, t } = useLanguage();
-  const { therapies } = useSiteData();
-  const [selectedProgram, setSelectedProgram] = useState<WellnessProgram | null>(null);
+  const { therapies, programs } = useSiteData();
+  const [selectedProgram, setSelectedProgram] = useState<ManagedProgram | null>(null);
 
   const getTherapy = (id: string) => therapies.find((item) => item.id === id);
 
@@ -70,7 +69,7 @@ export default function ProgramsPage() {
 
       {/* Programs Grid */}
       <StaggerGroup className="mt-10 grid gap-6 lg:grid-cols-2">
-        {WELLNESS_PROGRAMS.map((program) => {
+        {programs.map((program) => {
           const leadTherapy = getTherapy(program.includedTherapies[0]);
           return (
             <StaggerItem key={program.id}>

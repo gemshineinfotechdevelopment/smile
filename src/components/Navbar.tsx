@@ -8,7 +8,6 @@ import {
   Layers,
   MapPin,
   Menu,
-  Phone,
   Sparkles,
   Stethoscope,
   X,
@@ -81,26 +80,6 @@ export default function Navbar() {
           : 'border-b border-gold-500/20 bg-cream-50/92 backdrop-blur-sm'
       }`}
     >
-      {/* Top Info Bar (Desktop only) */}
-      <div className="hidden bg-forest-950 text-cream-50 sm:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 text-xs sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-cream-100/90">
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-gold-400" />
-            <span>{t(clinicInfo.address)}</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <span className="hidden text-gold-400 lg:inline">{t(clinicInfo.motto)}</span>
-            <a
-              href={clinicInfo.phoneHref}
-              className="inline-flex items-center gap-1.5 font-semibold text-gold-400 transition-colors duration-200 hover:text-gold-100"
-            >
-              <Phone className="h-3.5 w-3.5" />
-              {clinicInfo.phoneDisplay}
-            </a>
-          </div>
-        </div>
-      </div>
-
       {/* Main Nav */}
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3 lg:px-8">
         <Link

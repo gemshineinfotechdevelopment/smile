@@ -56,9 +56,9 @@ export default function AdminLayout() {
   }
 
   return (
-    <div className="flex min-h-screen bg-cream-50 text-forest-950">
-      {/* Desktop Sticky Full-Height Left Sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between overflow-y-auto border-r border-gold-500/20 bg-forest-950 text-cream-50 lg:flex">
+    <div className="min-h-screen bg-cream-50 text-forest-950">
+      {/* Desktop Truly Fixed Left Sidebar */}
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col justify-between overflow-y-auto border-r border-gold-500/20 bg-forest-950 text-cream-50 lg:flex">
         <div>
           <div className="flex items-center gap-3 border-b border-white/10 px-5 py-5">
             <BrandLogo
@@ -125,8 +125,8 @@ export default function AdminLayout() {
         </div>
       </aside>
 
-      {/* Main Content Area */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      {/* Main Content Area (offset by fixed sidebar width on desktop) */}
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col lg:pl-64">
         {/* Top Bar */}
         <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-forest-900/10 bg-white/95 px-4 py-3 backdrop-blur-sm sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-2.5">

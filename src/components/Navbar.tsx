@@ -1,7 +1,18 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Languages, MapPin, Menu, Phone, X } from 'lucide-react';
+import {
+  Home,
+  Info,
+  Languages,
+  Layers,
+  MapPin,
+  Menu,
+  Phone,
+  Sparkles,
+  Stethoscope,
+  X,
+} from 'lucide-react';
 import {
   AnimatePresence,
   motion,
@@ -14,13 +25,17 @@ import { useLanguage, type BiText } from '../context/LanguageContext';
 import { useSiteData } from '../context/SiteDataContext';
 import { DURATION, EASE_CALM, EASE_SNAPPY } from '../motion/tokens';
 
-const NAV_ITEMS: Array<{ to: string; label: BiText }> = [
-  { to: '/', label: { en: 'Home', ta: 'முகப்பு' } },
-  { to: '/therapies', label: { en: 'Therapies', ta: 'சிகிச்சைகள்' } },
-  { to: '/conditions', label: { en: 'Conditions', ta: 'வலிகள்' } },
-  { to: '/programs', label: { en: 'Programs', ta: 'நலத் திட்டங்கள்' } },
-  { to: '/about', label: { en: 'About', ta: 'எங்களைப் பற்றி' } },
-  { to: '/contact', label: { en: 'Contact', ta: 'தொடர்புக்கு' } },
+const NAV_ITEMS: Array<{
+  to: string;
+  label: BiText;
+  icon: typeof Home;
+}> = [
+  { to: '/', label: { en: 'Home', ta: 'முகப்பு' }, icon: Home },
+  { to: '/therapies', label: { en: 'Therapies', ta: 'சிகிச்சைகள்' }, icon: Sparkles },
+  { to: '/conditions', label: { en: 'Conditions', ta: 'வலிகள்' }, icon: Stethoscope },
+  { to: '/programs', label: { en: 'Programs', ta: 'நலத் திட்டங்கள்' }, icon: Layers },
+  { to: '/about', label: { en: 'About', ta: 'எங்களைப் பற்றி' }, icon: Info },
+  { to: '/contact', label: { en: 'Contact', ta: 'தொடர்புக்கு' }, icon: MapPin },
 ];
 
 export default function Navbar() {
@@ -245,14 +260,15 @@ export default function Navbar() {
                         end={item.to === '/'}
                         onClick={() => setMobileOpen(false)}
                         className={({ isActive }) =>
-                          `rounded-xl px-4 py-3 text-sm font-medium transition-colors duration-200 ${
+                          `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors duration-200 ${
                             isActive
                               ? 'bg-forest-800 text-gold-400 shadow-xs'
                               : 'text-cream-100/85 hover:bg-white/10 hover:text-white'
                           }`
                         }
                       >
-                        {t(item.label)}
+                        <item.icon className="h-4 w-4 shrink-0" />
+                        <span>{t(item.label)}</span>
                       </NavLink>
                     ))}
                   </nav>
